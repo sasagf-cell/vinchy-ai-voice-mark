@@ -21,6 +21,7 @@ function readWav(file) {
     if (id === 'fmt ') fmt = { format: b.readUInt16LE(body), channels: b.readUInt16LE(body + 2), rate: b.readUInt32LE(body + 4), bits: b.readUInt16LE(body + 14) };
     if (id === 'data' && fmt) {
       if ((fmt.format !== 1 && fmt.format !== 0xFFFE) || fmt.bits !== 16) return null; // PCM or WAVE_FORMAT_EXTENSIBLE
+      if (fmt.channels < 1 || fmt.channels > 32 || fmt.rate < 8000 || fmt.rate > 192000) return null; // broken or hostile header
       const n = Math.floor(Math.min(size, b.length - body) / 2 / fmt.channels), x = new Float64Array(n);
       for (let i = 0; i < n; i++) { let s = 0; for (let c = 0; c < fmt.channels; c++) s += b.readInt16LE(body + 2 * (i * fmt.channels + c)); x[i] = s / fmt.channels; }
       return { samples: x, rate: fmt.rate };

@@ -1,0 +1,11 @@
+{
+  "name": "vinchy-ai-voice-mark",
+  "version": "1.0.0",
+  "description": "Free detector and specification of the machine-readable mark in Vinchy's AI-generated speech (EU AI Act Art. 50(2))",
+  "license": "MIT",
+  "main": "lib/aimark.js",
+  "bin": { "vinchy-ai-voice-mark": "bin/detect.js" },
+  "scripts": { "test": "node test/selftest.js" },
+  "engines": { "node": ">=18" },
+  "files": ["lib", "bin", "README.md", "LICENSE"]
+}
